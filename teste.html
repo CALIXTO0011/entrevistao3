@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Questionário - Entrevista com Profissional de TI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h3 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            resize: vertical;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            background: #00c3ff;
+            border: none;
+            color: #000;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00e1ff;
+            transform: scale(1.03);
+        }
+
+        .resultado {
+            margin-top: 30px;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .resultado h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-left: 5px solid #00e1ff;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 Entrevista com Profissional de TI</h1>
+    <h3>Entrevistador: Rodrigo | Curso: Sistemas de Informação<br>
+        Entrevistado: Lucas | Área: Tecnologia da Informação</h3>
+
+    <form id="formulario">
+
+        <label>1. Qual é a sua função atual na empresa?</label>
+        <textarea name="p1" required></textarea>
+
+        <label>2. Há quanto tempo você trabalha na área de TI?</label>
+        <textarea name="p2" required></textarea>
+
+        <label>3. Qual é a sua formação?</label>
+        <textarea name="p3" required></textarea>
+
+        <label>4. Quais são as principais atividades do seu dia a dia?</label>
+        <textarea name="p4" required></textarea>
+
+        <label>5. Quais tecnologias ou ferramentas você mais utiliza?</label>
+        <textarea name="p5" required></textarea>
+
+        <label>6. Como você lida quando um sistema apresenta problema?</label>
+        <textarea name="p6" required></textarea>
+
+        <label>7. Você trabalha mais sozinho ou em equipe?</label>
+        <textarea name="p7" required></textarea>
+
+        <label>8. Qual é a maior dificuldade da sua profissão hoje?</label>
+        <textarea name="p8" required></textarea>
+
+        <label>9. O que você mais gosta de trabalhar em TI?</label>
+        <textarea name="p9" required></textarea>
+
+        <label>10. Que conselho daria para alguém começando na área?</label>
+        <textarea name="p10" required></textarea>
+
+        <button type="button" onclick="mostrarResultado()">Enviar Respostas</button>
+    </form>
+
+    <div class="resultado" id="resultado">
+        <h2>📌 Respostas da Entrevista</h2>
+        <div id="respostas"></div>
+        <p style="margin-top:20px; text-align:center; font-style:italic;">
+            Agradeço ao Lucas por disponibilizar seu tempo e compartilhar seu conhecimento.  
+            Isso contribui muito para meu aprendizado no curso de Sistemas de Informação.
+        </p>
+    </div>
+</div>
+
+<script>
+function mostrarResultado() {
+    const form = document.getElementById("formulario");
+    const dados = new FormData(form);
+    const saida = document.getElementById("respostas");
+
+    saida.innerHTML = "";
+
+    let contador = 1;
+
+    for (let [key, value] of dados.entries()) {
+        let bloco = document.createElement("div");
+        bloco.classList.add("info");
+        bloco.innerHTML = `<b>${contador}. </b> ${value}`;
+        saida.appendChild(bloco);
+        contador++;
+    }
+
+    document.getElementById("resultado").style.display = "block";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

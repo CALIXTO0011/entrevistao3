@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Entrevista - Alvoar Lácteos</title>
+
+<style>
+    /* ===== FONTE ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    /* ===== FUNDO DA PÁGINA ===== */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0a1a3a, #004aad, #009dff);
+        background-size: 300% 300%;
+        animation: fundoAnimado 10s infinite alternate ease-in-out;
+        color: #fff;
+    }
+
+    @keyframes fundoAnimado {
+        from { background-position: 0% 0%; }
+        to { background-position: 100% 100%; }
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+        width: 90%;
+        max-width: 800px;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.10);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 25px rgba(0, 170, 255, 0.4);
+        border: 1px solid rgba(0, 195, 255, 0.4);
+        animation: subir 1s ease;
+    }
+
+    @keyframes subir {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CABEÇALHO ALVOAR ===== */
+    .header {
+        text-align: center;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #ffffff18, #00c3ff22);
+        border: 2px solid #00d0ff;
+        box-shadow: 0 0 20px #00d9ff;
+    }
+
+    .header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #00e6ff;
+        text-shadow: 0 0 10px #00eaff;
+        margin: 0;
+    }
+
+    .header h3 {
+        margin-top: 10px;
+        font-weight: 300;
+        color: #dff7ff;
+    }
+
+    /* ===== FORMULÁRIO ===== */
+    label {
+        margin-top: 20px;
+        font-weight: 600;
+        display: block;
+        color: #bfe9ff;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 70px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #00c3ff;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+        transition: .3s;
+    }
+
+    textarea:focus {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: #00e6ff;
+        box-shadow: 0 0 12px #00d9ff;
+    }
+
+    /* ===== BOTÃO ===== */
+    button {
+        width: 100%;
+        margin-top: 30px;
+        padding: 14px;
+        font-size: 18px;
+        background: linear-gradient(135deg, #00aaff, #00e6ff);
+        border: none;
+        border-radius: 12px;
+        color: #001d3d;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .3s;
+        box-shadow: 0 0 15px #00d5ff;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #00e6ff, #00c3ff);
+        box-shadow: 0 0 25px #00eaff;
+    }
+
+    /* ===== AGRADECIMENTO ===== */
+    .agradecimento {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(0,0,0,0.3);
+        border-left: 5px solid #00eaff;
+        border-radius: 10px;
+        display: none;
+        text-align: center;
+        font-size: 18px;
+        font-style: italic;
+    }
+</style>
+
+<!-- EmailJS -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+emailjs.init("UT172iBzfcsK87tZj");
+
+function enviarParaEmail() {
+    const form = document.getElementById("formulario");
+
+    emailjs.sendForm('service_pj22wnn', 'template_v0t483a', form)
+    .then(() => {
+        alert("Respostas enviadas com sucesso!");
+        form.reset();
+        document.getElementById("agradecimento").style.display = "block";
+    })
+    .catch(() => {
+        alert("Erro ao enviar respostas.");
+    });
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>ALVOAR LÁCTEOS</h1>
+        <h3>Tecnologia • Inovação • Qualidade</h3>
+    </div>
+
+    <h2 style="text-align:center; margin-bottom:20px;">
+        📄 Entrevista com Profissional de TI
+    </h2>
+
+    <form id="formulario">
+
+        <label>1. Qual é a sua função atual na empresa?</label>
+        <textarea name="p1" required></textarea>
+
+        <label>2. Há quanto tempo você trabalha na área de TI?</label>
+        <textarea name="p2" required></textarea>
+
+        <label>3. Qual é a sua formação?</label>
+        <textarea name="p3" required></textarea>
+
+        <label>4. Quais são as principais atividades do seu dia a dia?</label>
+        <textarea name="p4" required></textarea>
+
+        <label>5. Quais tecnologias ou ferramentas você mais utiliza?</label>
+        <textarea name="p5" required></textarea>
+
+        <label>6. Como você lida quando um sistema apresenta problema?</label>
+        <textarea name="p6" required></textarea>
+
+        <label>7. Você trabalha mais sozinho ou em equipe?</label>
+        <textarea name="p7" required></textarea>
+
+        <label>8. Qual é a maior dificuldade da sua profissão hoje?</label>
+        <textarea name="p8" required></textarea>
+
+        <label>9. O que você mais gosta de trabalhar em TI?</label>
+        <textarea name="p9" required></textarea>
+
+        <label>10. Que conselho daria para alguém começando na área?</label>
+        <textarea name="p10" required></textarea>
+
+        <label>11. Que habilidades você considera essenciais para crescer na área de TI?</label>
+        <textarea name="p11" required></textarea>
+
+        <label>12. Qual tecnologia você acha que vai dominar o mercado nos próximos anos?</label>
+        <textarea name="p12" required></textarea>
+
+        <label>13. Como você se mantém atualizado com novas tecnologias?</label>
+        <textarea name="p13" required></textarea>
+
+        <label>14. O que diferencia um bom profissional de TI dos demais?</label>
+        <textarea name="p14" required></textarea>
+
+        <button type="button" onclick="enviarParaEmail()">Enviar Respostas</button>
+    </form>
+
+    <div class="agradecimento" id="agradecimento">
+        🙏 Agradeço Lucas por disponibilizar seu tempo e compartilhar seu conhecimento.  
+        Isso contribui muito para meu aprendizado.
+    </div>
+
+</div>
+
+</body>
+</html>
